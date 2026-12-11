@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NVIDIA ×《命运2》推荐设置清单</title>
+<style>
+  :root {
+    --bg: #0a0e15;
+    --bg-soft: #0e141f;
+    --panel: #111927;
+    --card: #151f30;
+    --card-hover: #18243a;
+    --border: #233047;
+    --border-soft: #1b2536;
+    --text: #e8eef6;
+    --muted: #8d9bb0;
+    --green: #76b900;
+    --green-soft: rgba(118, 185, 0, 0.12);
+    --perf: #ff7b72;
+    --quality: #79c0ff;
+    --balanced: #76b900;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(118, 185, 0, 0.10), transparent 60%),
+      radial-gradient(1000px 500px at 90% 0%, rgba(56, 132, 255, 0.08), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    padding: 46px 0 26px;
+    border-bottom: 1px solid var(--border-soft);
+    background: linear-gradient(180deg, rgba(118, 185, 0, 0.05), transparent 70%);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    background: var(--green);
+    border-radius: 2px;
+  }
+
+  h1 {
+    margin: 12px 0 10px;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 980px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .mode-switch {
+    display: inline-flex;
+    padding: 4px;
+    gap: 4px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .mode-switch button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .mode-switch button:hover { color: var(--text); }
+
+  .mode-switch button.active {
+    background: var(--green);
+    color: #0a0e15;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  .dot.perf { background: var(--perf); }
+  .dot.quality { background: var(--quality); }
+  .dot.balanced { background: var(--balanced); }
+
+  /* ---------- Layout ---------- */
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding: 28px 0 40px;
+    align-items: start;
+  }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 120px), var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .panel-head {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--border-soft);
+    background: linear-gradient(180deg, rgba(118, 185, 0, 0.06), transparent);
+  }
+
+  .panel-head h2 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .panel-head p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .group { padding: 16px 16px 4px; }
+
+  .group + .group { border-top: 1px solid var(--border-soft); }
+
+  .group h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .group h3::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--green);
+  }
+
+  /* ---------- Setting card ---------- */
+  .setting {
+    background: var(--card);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    padding: 12px 13px 11px;
+    margin-bottom: 10px;
+    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  }
+
+  .setting:hover {
+    background: var(--card-hover);
+    border-color: rgba(118, 185, 0, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .setting h4 {
+    margin: 0 0 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .val {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 7px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.018);
+    transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .mode-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    opacity: 0.9;
+  }
+
+  .mode-tag.perf { color: var(--perf); }
+  .mode-tag.quality { color: var(--quality); }
+  .mode-tag.balanced { color: var(--balanced); }
+
+  .val-text {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .desc {
+    margin: 9px 0 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---------- Mode highlight ---------- */
+  body[data-mode="perf"] .val:not([data-mode="perf"]),
+  body[data-mode="quality"] .val:not([data-mode="quality"]),
+  body[data-mode="balanced"] .val:not([data-mode="balanced"]) {
+    opacity: 0.26;
+  }
+
+  body[data-mode="perf"] .val[data-mode="perf"],
+  body[data-mode="quality"] .val[data-mode="quality"],
+  body[data-mode="balanced"] .val[data-mode="balanced"] {
+    border-color: rgba(118, 185, 0, 0.65);
+    background: var(--green-soft);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border-soft);
+    background: var(--bg-soft);
+    padding: 30px 0 44px;
+  }
+
+  footer h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .note {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+  }
+
+  .note h3 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .note ul {
+    margin: 0;
+    padding-left: 17px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .note li { margin-bottom: 5px; }
+  .note li:last-child { margin-bottom: 0; }
+
+  .note code {
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+    font-size: 11px;
+    color: #c9d6e8;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1240px) {
+    .layout { grid-template-columns: 1fr; }
+    .notes { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 0 14px; }
+    header { padding: 30px 0 20px; }
+    .values { grid-template-columns: 1fr; }
+    .val { flex-direction: row; align-items: baseline; justify-content: space-between; }
+    .mode-switch { width: 100%; }
+    .mode-switch button { flex: 1; padding: 7px 8px; font-size: 12px; }
+    .legend { gap: 12px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; }
+    .panel, .setting, .note { background: #fff; border-color: #ccc; box-shadow: none; }
+    .mode-switch { display: none; }
+  }
+</style>
+</head>
+<body data-mode="all">
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">RTX 4070 Ti SUPER · i7-14700KF · 2560 × 1440</div>
+    <h1>NVIDIA ×《命运2》推荐设置清单</h1>
+    <p class="lead">
+      三栏对照：NVIDIA App、NVIDIA 控制面板、《命运2》游戏内设置。每项包含设置名称、三种取向的推荐值与优化说明。
+      当前显示器通过 HDMI 连接（上限 144Hz，G-SYNC 不可用）；更换 DP 线后可解锁 165Hz 与 G-SYNC。
+    </p>
+    <div class="toolbar">
+      <div class="mode-switch" role="group" aria-label="取向筛选">
+        <button data-target="all" class="active">全部</button>
+        <button data-target="perf">性能优先</button>
+        <button data-target="quality">画质优先</button>
+        <button data-target="balanced">平衡模式</button>
+      </div>
+      <span class="hint">点击取向，高亮对应的推荐值</span>
+    </div>
+    <div class="legend">
+      <span><i class="dot perf"></i>性能优先：帧率与延迟优先，接受画质折损</span>
+      <span><i class="dot quality"></i>画质优先：画面表现优先，硬件有余量</span>
+      <span><i class="dot balanced"></i>平衡模式：日常通用，兼顾稳定与观感</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout" id="layout"></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>使用说明与当前连接限制</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>硬件与驱动基线</h3>
+        <ul>
+          <li>GPU：RTX 4070 Ti SUPER 16GB，驱动 <code>621.47 WHQL</code>（当前最新稳定版）</li>
+          <li>CPU：i7-14700KF（无核显，不存在误用集显的情况）</li>
+          <li>内存：32GB DDR5-6400（XMP 已生效）</li>
+          <li>显示器：AOC Q27G2S，2560×1440，HDMI 连接，当前 144Hz，SDR</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>连接限制与换线后调整</h3>
+        <ul>
+          <li>HDMI 下：最高 144Hz，G-SYNC 不可用（NVIDIA 不在 HDMI 上启用 G-SYNC Compatible）</li>
+          <li>换 DP 1.2+ 后：可在 NVIDIA App 开启 G-SYNC（全屏和窗口化），刷新率提升至 165Hz</li>
+          <li>换线后：《命运2》帧率上限改为 <code>162</code>；LoL 帧率上限设为 <code>162</code></li>
+          <li>无 VRR 时：垂直同步开 + 帧率上限 141（144Hz）更稳定</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>配置文件与验证</h3>
+        <ul>
+          <li>《命运2》配置：<code>%APPDATA%\Bungie\DestinyPC\prefs\cvars.xml</code>（备份 <code>cvars.xml.bak_20261211</code>）</li>
+          <li>修改游戏配置文件后需完全退出并重启游戏才生效</li>
+          <li>验证工具：NVIDIA App 性能监控或 FrameView，重点看 <code>1% Low</code> 与帧时间曲线</li>
+          <li>新版 NVIDIA App 全局列表已移除“线程优化”“首选刷新率”，属正常现象</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const MODE_LABEL = { perf: "性能", quality: "画质", balanced: "平衡" };
+
+  const DATA = [
+    {
+      title: "NVIDIA App",
+      subtitle: "图形设置 / 显示设置 / 游戏优化",
+      groups: [
+        {
+          name: "图形设置（全局）",
+          items: [
+            {
+              name: "电源管理模式",
+              values: { perf: "最高性能优先", quality: "最高性能优先", balanced: "最高性能优先" },
+              desc: "防止 GPU 在高帧场景降频，消除帧时间尖峰。RTX 40 系在游戏中通常能自动升频，但显式设置可避免瞬时掉频。"
+            },
+            {
+              name: "垂直同步",
+              values: { perf: "关", quality: "开", balanced: "开" },
+              desc: "开启可消除画面撕裂；配合 141/162 帧率上限可降低 VSync 队列延迟。性能取向可关闭，接受轻微撕裂换取最低延迟。"
+            },
+            {
+              name: "NVIDIA Reflex 低延迟模式",
+              values: { perf: "超高", quality: "开", balanced: "开" },
+              desc: "减少 CPU 到 GPU 的渲染队列。Destiny 2 内建 Reflex 会覆盖全局值；LoL 不支持 Reflex，由全局设置生效。"
+            },
+            {
+              name: "纹理过滤 - 质量",
+              values: { perf: "高性能", quality: "质量", balanced: "质量" },
+              desc: "高质量纹理更锐利。4070 Ti SUPER 的性能损失通常低于 1%，建议画质与平衡取向都设为“质量”。"
+            },
+            {
+              name: "各向异性过滤",
+              values: { perf: "8x", quality: "16x", balanced: "16x" },
+              desc: "提升斜视角纹理清晰度（地面、墙面）。16x 的性能开销可忽略，仅在极端追求帧率时降到 8x。"
+            },
+            {
+              name: "纹理过滤 - 三线性优化",
+              values: { perf: "开", quality: "开", balanced: "开" },
+              desc: "改善纹理过渡的平滑度，几乎无性能代价。"
+            },
+            {
+              name: "纹理过滤 - 负 LOD 偏移",
+              values: { perf: "允许", quality: "允许", balanced: "允许" },
+              desc: "保持纹理锐度。设为“钳制”可能让远景纹理变糊，不建议。"
+            },
+            {
+              name: "着色器缓存大小",
+              values: { perf: "10 GB", quality: "10 GB", balanced: "10 GB" },
+              desc: "缓存编译后的着色器，减少首次进入场景或更新后的编译卡顿。默认 5GB 对多游戏场景偏小。"
+            },
+            {
+              name: "后台应用程序最大帧速率",
+              values: { perf: "30 FPS", quality: "30 FPS", balanced: "30 FPS" },
+              desc: "限制后台应用的渲染帧率，降低游戏时的 GPU 争抢与功耗。"
+            }
+          ]
+        },
+        {
+          name: "显示设置",
+          items: [
+            {
+              name: "分辨率",
+              values: { perf: "2560 × 1440", quality: "2560 × 1440", balanced: "2560 × 1440" },
+              desc: "使用显示器原生分辨率，点对点显示，避免缩放带来的模糊与额外开销。"
+            },
+            {
+              name: "刷新率",
+              values: { perf: "144 Hz", quality: "165 Hz（DP）", balanced: "144 Hz（HDMI）" },
+              desc: "当前 HDMI 连接上限 144Hz；更换 DP 线后可选择 165Hz。高刷是降低动态模糊与输入延迟的基础。"
+            },
+            {
+              name: "G-SYNC",
+              values: { perf: "关", quality: "开", balanced: "开（需 DP）" },
+              desc: "让显示器刷新率跟随帧率，消除帧率波动造成的撕裂与抖动。HDMI 下不可用，需 DisplayPort 连接。"
+            },
+            {
+              name: "显示缩放",
+              values: { perf: "100%", quality: "100%", balanced: "100%" },
+              desc: "避免非整数缩放。若觉得 UI 过小，可改用 Windows 显示缩放而非 NVIDIA 缩放。"
+            },
+            {
+              name: "HDR",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "Q27G2S 为 SDR 面板。在 SDR 显示器上开启 HDR 会导致色调发灰、对比度异常，并增加渲染开销。"
+            },
+            {
+              name: "数字振动",
+              values: { perf: "50%", quality: "65%", balanced: "55%" },
+              desc: "提升色彩饱和度与敌我辨识度，属主观项。建议不超过 70%，避免画面失真和视觉疲劳。"
+            }
+          ]
+        },
+        {
+          name: "游戏优化",
+          items: [
+            {
+              name: "自动优化新添加的游戏及应用程序",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "防止 NVIDIA App 用推荐档覆盖手动调好的画质。历史上 Destiny 2 的 90% 渲染比例等设置即可能由此产生。"
+            },
+            {
+              name: "即时重放",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "关闭后不再持续占用 NVENC 编码器，可降低 GPU 功耗与帧时间抖动。需要录屏时再临时开启。"
+            },
+            {
+              name: "游戏内覆盖层",
+              values: { perf: "关", quality: "开", balanced: "开" },
+              desc: "覆盖层用于显示帧率、帧时间、温度等监控信息。性能取向可完全关闭以减少注入开销。"
+            },
+            {
+              name: "驱动程序类型",
+              values: { perf: "Game Ready", quality: "Game Ready", balanced: "Game Ready" },
+              desc: "Game Ready 驱动针对新游戏首发优化，优先于 Studio 驱动。"
+            },
+            {
+              name: "性能监控",
+              values: { perf: "开", quality: "开", balanced: "开" },
+              desc: "用于验证优化效果，重点观察 1% Low 帧与帧时间曲线，而非平均帧。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      title: "NVIDIA 控制面板",
+      subtitle: "3D 设置 / 程序设置 / PhysX / 电源管理",
+      groups: [
+        {
+          name: "3D 设置（全局）",
+          items: [
+            {
+              name: "电源管理模式",
+              values: { perf: "最高性能优先", quality: "最高性能优先", balanced: "最高性能优先" },
+              desc: "与 NVIDIA App 同步。避免 GPU 在负载波动时降频，是消除“莫名掉帧”的基础项。"
+            },
+            {
+              name: "垂直同步",
+              values: { perf: "关", quality: "开", balanced: "开" },
+              desc: "与帧率上限配合使用。无 G-SYNC 时，开启 VSync 可消除撕裂，但会增加少量延迟。"
+            },
+            {
+              name: "低延迟模式",
+              values: { perf: "超高", quality: "开", balanced: "开" },
+              desc: "“超高”在 GPU 满载时可能限制帧率；竞技玩家可用，普通场景“开”更稳。"
+            },
+            {
+              name: "最大预渲染帧数",
+              values: { perf: "1", quality: "3", balanced: "1" },
+              desc: "降低 CPU 预渲染队列，减少输入延迟。数值越高越平滑但延迟越大；射击游戏建议 1。"
+            },
+            {
+              name: "纹理过滤 - 质量",
+              values: { perf: "高性能", quality: "质量", balanced: "质量" },
+              desc: "与 App 中的同名项一致，避免两处设置冲突。"
+            },
+            {
+              name: "各向异性过滤",
+              values: { perf: "8x", quality: "16x", balanced: "16x" },
+              desc: "强制覆盖游戏内 AF 设置。若游戏自带 AF 选项，也可设为“由应用程序控制”。"
+            },
+            {
+              name: "平滑处理 - FXAA",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "交由游戏内抗锯齿控制，避免双重抗锯齿导致画面过糊、额外开销。"
+            },
+            {
+              name: "多帧采样 MFAA",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "兼容性优先。Destiny 2 与 LoL 均无收益，开启可能引入边缘异常。"
+            },
+            {
+              name: "首选刷新率",
+              values: { perf: "最高可用", quality: "最高可用", balanced: "最高可用" },
+              desc: "经典控制面板项，确保游戏使用显示器最高刷新率。新版 NVIDIA App 已移除该项。"
+            },
+            {
+              name: "线程优化",
+              values: { perf: "开", quality: "开", balanced: "开" },
+              desc: "让驱动以多线程提交渲染命令，对 DX11 游戏（Destiny 2）有帮助。新版 App 已无此项。"
+            }
+          ]
+        },
+        {
+          name: "程序设置（Destiny 2 / LoL）",
+          items: [
+            {
+              name: "首选图形处理器",
+              values: { perf: "高性能 NVIDIA 处理器", quality: "高性能 NVIDIA 处理器", balanced: "高性能 NVIDIA 处理器" },
+              desc: "两款游戏已显式指定，避免“自动选择”。本机 CPU 无核显，但显式设置可防止未来硬件变化或驱动异常。"
+            },
+            {
+              name: "垂直同步",
+              values: { perf: "由 3D 应用程序设置", quality: "开", balanced: "由 3D 应用程序设置" },
+              desc: "让游戏内 Reflex / 帧率上限接管，避免驱动层重复干预。"
+            },
+            {
+              name: "最大帧速率",
+              values: { perf: "141", quality: "162", balanced: "141" },
+              desc: "141 对应 144Hz，162 对应 165Hz，略低于刷新率以降低队列延迟。无 VRR 时配合 VSync 使用。"
+            }
+          ]
+        },
+        {
+          name: "PhysX 配置",
+          items: [
+            {
+              name: "PhysX 处理器",
+              values: { perf: "自动选择", quality: "自动选择", balanced: "自动选择" },
+              desc: "Destiny 2 与 LoL 均不使用 GPU PhysX 特效。强制指定 GPU 无收益，且可能让物理任务挤占渲染资源。"
+            },
+            {
+              name: "物理加速适用性",
+              values: { perf: "无需指定", quality: "无需指定", balanced: "无需指定" },
+              desc: "保持默认即可。若未来游玩支持 GPU PhysX 的游戏，再单独在程序设置中指定。"
+            }
+          ]
+        },
+        {
+          name: "电源与显示",
+          items: [
+            {
+              name: "多显示器 / 混合显卡性能模式",
+              values: { perf: "无需设置", quality: "无需设置", balanced: "无需设置" },
+              desc: "本机为单卡单屏，无混合显卡场景，保持默认。"
+            },
+            {
+              name: "显示器技术",
+              values: { perf: "固定刷新率", quality: "G-SYNC（DP）", balanced: "固定刷新率（HDMI）" },
+              desc: "当前 HDMI 下只能固定刷新率；换 DP 后可在“设置 G-SYNC”中启用并选择“全屏和窗口化”。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      title: "《命运2》游戏内",
+      subtitle: "显示 / 画质 / 高级图形",
+      groups: [
+        {
+          name: "显示",
+          items: [
+            {
+              name: "显示模式",
+              values: { perf: "全屏", quality: "全屏", balanced: "全屏" },
+              desc: "真全屏独占绕过桌面窗口管理器，帧时间最稳、延迟最低。改回“窗口全屏”时需同时开启交换链升级（flip model）。"
+            },
+            {
+              name: "分辨率",
+              values: { perf: "2560 × 1440", quality: "2560 × 1440", balanced: "2560 × 1440" },
+              desc: "原生分辨率。若追求极限帧率，可改用 90% 渲染比例而非降分辨率，UI 会更清晰。"
+            },
+            {
+              name: "刷新率",
+              values: { perf: "144 Hz", quality: "165 Hz（DP）", balanced: "144 Hz" },
+              desc: "需与显示器当前模式一致。HDMI 下只能 144Hz。"
+            },
+            {
+              name: "垂直同步",
+              values: { perf: "关", quality: "开", balanced: "开" },
+              desc: "有 G-SYNC 时建议开；无 VRR 时开启 + 141 帧率上限可消除撕裂并保持较稳的帧时间。"
+            },
+            {
+              name: "帧率上限",
+              values: { perf: "144", quality: "162", balanced: "141" },
+              desc: "略低于刷新率的帧率上限可减少 VSync 队列堆积。Reflex 开启时会进一步自动限制。"
+            },
+            {
+              name: "NVIDIA Reflex 低延迟",
+              values: { perf: "开", quality: "开", balanced: "开" },
+              desc: "Destiny 2 内建 Reflex，开启后显著降低输入延迟，且几乎不影响平均帧。"
+            },
+            {
+              name: "HDR",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "Q27G2S 为 SDR 显示器。开启 HDR 会导致画面发灰、对比度异常，并增加渲染开销。"
+            },
+            {
+              name: "视野（FOV）",
+              values: { perf: "100", quality: "105", balanced: "105" },
+              desc: "更广视野利于索敌，但会增加 GPU 负载与边缘畸变。射击场景建议 100–105。"
+            }
+          ]
+        },
+        {
+          name: "画质",
+          items: [
+            {
+              name: "抗锯齿",
+              values: { perf: "FXAA", quality: "SMAA", balanced: "SMAA" },
+              desc: "SMAA 边缘更干净、开销低，是 1440p 下的合理选择；FXAA 更省性能但画面偏软。"
+            },
+            {
+              name: "渲染分辨率",
+              values: { perf: "90%", quality: "100%", balanced: "100%" },
+              desc: "90% 时内部分辨率为 2304×1296，上采样到 2560×1440 会明显偏软；4070 Ti SUPER 在 100% 下仍有余量。"
+            },
+            {
+              name: "纹理质量",
+              values: { perf: "最高", quality: "最高", balanced: "最高" },
+              desc: "16GB 显存充足，纹理质量对帧率影响极小，建议直接最高。"
+            },
+            {
+              name: "阴影质量",
+              values: { perf: "中", quality: "高", balanced: "中" },
+              desc: "高阴影在人群密集场景会增加 CPU/GPU 负担，是中低帧场景的主要开销之一。"
+            },
+            {
+              name: "环境细节",
+              values: { perf: "中", quality: "高", balanced: "中" },
+              desc: "影响远景物体密度与绘制距离，对开放场景帧率影响较明显。"
+            },
+            {
+              name: "角色细节",
+              values: { perf: "中", quality: "高", balanced: "高" },
+              desc: "影响角色模型精度，对帧率影响小于环境细节。"
+            },
+            {
+              name: "草丛细节",
+              values: { perf: "低", quality: "高", balanced: "中" },
+              desc: "植被密度对 GPU 有一定压力，竞技场景可降低以减少视差干扰。"
+            },
+            {
+              name: "环境光遮蔽",
+              values: { perf: "关", quality: "高", balanced: "关" },
+              desc: "提升阴影层次但增加开销。竞技取向关闭可减少远景渲染负担。"
+            },
+            {
+              name: "景深",
+              values: { perf: "关", quality: "开", balanced: "关" },
+              desc: "关闭可提升瞄准时的画面清晰度，是射击游戏的常见选择。"
+            },
+            {
+              name: "局部光阴影",
+              values: { perf: "开", quality: "开", balanced: "开" },
+              desc: "增强光源附近的阴影表现，开销较小。"
+            }
+          ]
+        },
+        {
+          name: "高级图形",
+          items: [
+            {
+              name: "纹理各向异性过滤",
+              values: { perf: "8x", quality: "16x", balanced: "16x" },
+              desc: "游戏内无独立选项，由配置文件 texture_anisotropy_level 控制。16x 可显著改善地面纹理清晰度。"
+            },
+            {
+              name: "运动模糊",
+              values: { perf: "关", quality: "开", balanced: "关" },
+              desc: "关闭可提升动态画面清晰度，利于快速转身与瞄准。"
+            },
+            {
+              name: "胶片颗粒",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "减少画面噪点，提升远景辨识度。"
+            },
+            {
+              name: "色差",
+              values: { perf: "关", quality: "关", balanced: "关" },
+              desc: "关闭后画面边缘更干净，减少色散干扰。"
+            },
+            {
+              name: "风动效果",
+              values: { perf: "关", quality: "开", balanced: "开" },
+              desc: "影响植被与布料摆动，开销轻微。追求极限帧率时可关闭。"
+            },
+            {
+              name: "多线程渲染提交",
+              values: { perf: "保持默认", quality: "保持默认", balanced: "保持默认" },
+              desc: "对应 force_enable_multi_threaded_render_submit。未验证稳定收益，保持默认值 0，避免引入不稳定。"
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function renderPanel(panel) {
+    const groups = panel.groups.map(function (group) {
+      const items = group.items.map(function (item) {
+        const vals = ["perf", "quality", "balanced"].map(function (mode) {
+          return (
+            '<div class="val" data-mode="' + mode + '">' +
+              '<span class="mode-tag ' + mode + '">' + MODE_LABEL[mode] + "</span>" +
+              '<span class="val-text">' + item.values[mode] + "</span>" +
+            "</div>"
+          );
+        }).join("");
+
+        return (
+          '<article class="setting">' +
+            "<h4>" + item.name + "</h4>" +
+            '<div class="values">' + vals + "</div>" +
+            '<p class="desc">' + item.desc + "</p>" +
+          "</article>"
+        );
+      }).join("");
+
+      return (
+        '<div class="group">' +
+          "<h3>" + group.name + "</h3>" +
+          items +
+        "</div>"
+      );
+    }).join("");
+
+    return (
+      '<section class="panel">' +
+        '<div class="panel-head">' +
+          "<h2>" + panel.title + "</h2>" +
+          "<p>" + panel.subtitle + "</p>" +
+        "</div>" +
+        groups +
+      "</section>"
+    );
+  }
+
+  document.getElementById("layout").innerHTML = DATA.map(renderPanel).join("");
+
+  document.querySelectorAll(".mode-switch button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".mode-switch button").forEach(function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      document.body.dataset.mode = btn.dataset.target;
+    });
+  });
+</script>
+</body>
+</html>
